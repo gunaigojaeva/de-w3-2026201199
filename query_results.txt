@@ -1,0 +1,41 @@
+
+=== queries/04_scd2_most_changed.sql | 3 sətir | 315.5 ms ===
+ student_key  student_id       name  branch     plan valid_from   valid_to  is_current
+         309         290 tələbə_290 Yasamal  premium 2026-01-01 2026-10-01       False
+         310         290 tələbə_290 Yasamal standart 2026-10-01 2026-11-01       False
+         311         290 tələbə_290  Səbail standart 2026-11-01 9999-12-31        True
+
+=== queries/05a_monthly_branch.sql | 33 sətir | 23.2 ms ===
+branch_name  year  month  enrollment_cnt  revenue
+   Binəqədi  2026      1             721 37383.08
+   Binəqədi  2026      2             767 37954.14
+   Binəqədi  2026      3             807 41908.68
+   Binəqədi  2026      4             724 36748.43
+   Binəqədi  2026      5             745 38223.11
+
+=== queries/05b_top3_courses.sql | 33 sətir | 14.0 ms ===
+ year  month  rnk    title  revenue
+ 2026      1    1 kurs_156  1436.64
+ 2026      1    2  kurs_71  1308.30
+ 2026      1    3 kurs_212  1291.62
+ 2026      2    1 kurs_288  1427.40
+ 2026      2    2 kurs_194  1339.03
+
+=== queries/05c_growth_pct.sql | 33 sətir | 7.2 ms ===
+branch_name  year  month  revenue  prev_revenue  growth_pct
+   Binəqədi  2026      1 37383.08           NaN         NaN
+   Binəqədi  2026      2 37954.14      37383.08        1.53
+   Binəqədi  2026      3 41908.68      37954.14       10.42
+   Binəqədi  2026      4 36748.43      41908.68      -12.31
+   Binəqədi  2026      5 38223.11      36748.43        4.01
+
+=== queries/05d_never_enrolled_courses.sql | 0 sətir | 2.3 ms ===
+Empty DataFrame
+Columns: [course_key, course_id, title, category, price]
+Index: []
+
+=== queries/05e_scd2_vs_scd1.sql | 3 sətir | 5.0 ms ===
+  branch  scd2_revenue  scd1_revenue     diff
+Binəqədi     457194.88     452805.09 -4389.79
+  Səbail     428666.29     442332.15 13665.86
+ Yasamal     396295.56     387019.49 -9276.07
