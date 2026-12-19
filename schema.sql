@@ -1,6 +1,5 @@
 -- Ulduz sxemi: onlayn_kurs domeni (ID 2026201199)
--- Dənəvərlik: 1 sətir = bir tələbənin bir gündə, bir filialda bir kursa qeydiyyatı
-
+-- Dənəvərlik: 1 sətir = 1 qeydiyyat hadisəsi (events.csv-dəki bir event_id)
 CREATE TABLE dim_date (
     date_key    INTEGER  PRIMARY KEY,          -- YYYYMMDD
     full_date   DATE     NOT NULL UNIQUE,
